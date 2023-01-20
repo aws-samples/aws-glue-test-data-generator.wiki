@@ -35,6 +35,7 @@ The Test Data Generation Framework currently supports the following types:
 
 ## Solution Architecture
 
+![image](https://user-images.githubusercontent.com/17237690/213769977-766f98bb-f074-4e24-ab4f-64d800de990a.png)
 
 ## Security
 
