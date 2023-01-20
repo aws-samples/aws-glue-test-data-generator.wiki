@@ -37,7 +37,19 @@ The Test Data Generation Framework currently supports the following types:
 
 ![image](https://user-images.githubusercontent.com/17237690/213769977-766f98bb-f074-4e24-ab4f-64d800de990a.png)
 
-$env:ACCOUNT_ID=
+## Deployment
+
+1. Clone the GitHub repository in your local development environment 
+2. Set the environment variable AWS_ACCOUNT to the AWS account id where you intend to deploy the Test Data Generator
+3. use aws configure to configure the AWS CLI with the access key to the AWS account
+4. if the account is not CDK bootstrapped, you need to run the following command:
+
+  `cdk bootstrap`
+
+5. open a terminal in the workspace path and run the following CDK command to deploy the solution
+
+  `$<workspace-path>/AWSGluePysparkTDG> cdk deploy`
+
 
 ## Security
 
