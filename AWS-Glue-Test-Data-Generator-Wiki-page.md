@@ -98,10 +98,82 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 >
 
    * **String Data Generator**
+>**Strings from a Dictionary**
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **string_generator**
+
+> **DataDescriptor**:
+>     
+      Values:
+        - Elecotronic Part
+        - Mechnical Part
+        - Spare Part
+        - Harness
+        - Accessory
+>**Strings from a Pattern**
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **string_generator**
+
+> **DataDescriptor**:
+>  
+      Pattern: "Contact Details: Email: #^X8#__#^N2#@#^A4#.#^A3# Phone: #^N8"
+
+   **Random Strings**
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **string_generator**
+
+> **DataDescriptor**:
+>  
+      Random: 'True'
+      NumChar: 16
+
    * **Integer Data Generator** 
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **integer_generator**
+
+> **DataDescriptor**:
+>  
+      Range: 0,1000
+
    * **Float/Double Data Generator** 
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **float_generator**
+
+> **DataDescriptor**:
+>  
+      Expression: rand(42) * 3000
+
    * **Date Data Generator**
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **date_generator**
+
+> **DataDescriptor**:
+>  
+      StartDate: 01/02/2001
+      EndDate: 01/03/2003
+
    * **Close Date Data Generator**
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **close_date_generator**
+
+> **DataDescriptor**:
+>  
+      StartDateColumnName: open_date
+      CloseDateRangeInDays: 20
 
 ## Security
 
