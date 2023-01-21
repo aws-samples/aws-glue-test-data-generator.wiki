@@ -54,6 +54,16 @@ The Test Data Generation Framework currently supports the following types:
 
   `$<workspace-path>/AWSGluePysparkTDG> cdk deploy`
 
+## Configuration
+
+### Configuration File
+
+The Test Data Generator is configured through the YAML file `TDG_configuration_file.yml` found in the artefacts bucket at the following path:
+
+`s3://tdg-artefacts-<account-id>/tgd_glue_job/Config/TDG_configuration_file.yml`
+
+### Configuration Parameters
+
 
 ## Security
 
