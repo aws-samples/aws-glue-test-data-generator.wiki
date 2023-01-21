@@ -233,6 +233,13 @@ the list of targets for the generator. The generator will perform automatic data
 >
 >>**dynamodb.throughput.write.percent**: _throughput write percent_
 
+## Invocation
+From the AWS Glue Console:
+1. Navigate to **Data Integration and ETL>AWS Glue Studio]>Jobs**
+2. Select the **TestDataGeneratorJob **job and press** Run Job**
+3. Once the job completes successfully, check for the generated data in the configured targets.
+
+
 ## Security
 
 See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.
