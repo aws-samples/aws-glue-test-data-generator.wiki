@@ -64,9 +64,12 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 
 ### Configuration Parameters
 
-* **number_of_generated_records**: Number of desired generated records 
-* **attributes_list**: Descriptor of the generated record fields/columns. You can configure the following data types:
-   * **Unique Key Generator**
+### **number_of_generated_records**: 
+Number of desired generated records 
+### **attributes_list**: 
+Descriptor of the generated record fields/columns. You can configure the following data types:
+
+* **Unique Key Generator**
 
 > **ColumnName**: _Column name_
 
@@ -190,6 +193,33 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 > >**StartDateColumnName**: _column name of the generated open date_
 >
 > >**CloseDateRangeInDays**: _maximum span form the open date in days_
+
+### target_list
+the list of targets for the generator. The generator will perform automatic data types conversion for every specified target. Currently, the generator supports the following targets:
+
+* S3 Buckets
+>
+>  **target**: **S3**
+>
+>    **attributes**:
+>
+>>**BucketArn**: _S3 Bucket arn including the prefix_
+>
+>>**mode**: _s3 bucket writing mode (overwrite, append)_ 
+>
+>>**header**: _include header in the generated data (True, Flase)_
+>
+>>**delimiter**: _CSV file delimeter_
+
+* DynamoDB tables 
+>
+>  **target**: **Dynamodb**
+>
+>    **attributes**:
+>
+>>**dynamodb.output.tableName**: _dynamodb table name_
+>
+>>**dynamodb.throughput.write.percent**: _throughput write percent_
 
 ## Security
 
