@@ -64,6 +64,15 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 
 ### Configuration Parameters
 
+* **number_of_generated_records**: Number of desired generated records 
+* **attributes_list**: Descriptor of the generated record fields/columns. You can configure the following data types:
+   * **Unique Key Generator**
+   * **Child Key Generator**
+   * **String Data Generator**
+   * **Integer Data Generator** 
+   * **Float/Double Data Generator** 
+   * **Date Data Generator**
+   * **Close Date Data Generator**
 
 ## Security
 
