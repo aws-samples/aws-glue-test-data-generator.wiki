@@ -98,7 +98,7 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 >
 
    * **String Data Generator**
->**Strings from a Dictionary**
+>**1. Strings from a Dictionary**
 
 > **ColumnName**: _Column name_
 
@@ -106,13 +106,9 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 
 > **DataDescriptor**:
 >     
-      Values:
-        - Elecotronic Part
-        - Mechnical Part
-        - Spare Part
-        - Harness
-        - Accessory
->**Strings from a Pattern**
+>>  **Values**: _a list of string values._ 
+
+>**2. Strings from a Pattern**
 
 > **ColumnName**: _Column name_
 
@@ -120,9 +116,26 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 
 > **DataDescriptor**:
 >  
-      Pattern: "Contact Details: Email: #^X8#__#^N2#@#^A4#.#^A3# Phone: #^N8"
+> > **Pattern**: _a pattern of expressions separated by #. available expressions:_ 
+> > 1. Constant strings: can be any constant string such as: Contact Details, @, Title:, ..etc
+> > 2. Random Numbers: ^N<length> for example to specify 8 digits: ^N8
+> > 3. Random Alphabetic Strings: ^A<length> for example to specify a random string of length 10 charters: ^A10
+> > 4. Random Alphanumeric Strings: ^x<length> for example to specify a random alphanumeric string of length 5 charters: ^X5
 
-   **Random Strings**
+> > Example, the following pattern
+>
+> > **Contact Details: Email: #^X8#__#^N2#@#^A4#.#^A3# Phone: #^N8"**
+>
+> > will result in the following sample values:
+>
+> > Contact Details: Email: dTJeG0vO__65@rAeF.Dsh Phone: 9643728
+>
+> > Contact Details: Email: H8bmzlVP__8@KlVQ.Swc Phone: 84716259
+>
+> > Contact Details: Email: FAoNEfDV__6@HAYI.Jkp Phone: 4651938
+
+
+>**3. Random Strings**
 
 > **ColumnName**: _Column name_
 
@@ -130,8 +143,9 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 
 > **DataDescriptor**:
 >  
-      Random: 'True'
-      NumChar: 16
+> >**Random: 'True'**
+>
+> >**NumChar**: _length of generated alphanumeric strings_
 
    * **Integer Data Generator** 
 
@@ -141,7 +155,7 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 
 > **DataDescriptor**:
 >  
-      Range: 0,1000
+> >**Range**: _lower value, upper value_
 
    * **Float/Double Data Generator** 
 
@@ -151,7 +165,7 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 
 > **DataDescriptor**:
 >  
-      Expression: rand(42) * 3000
+> > ** Expression**: _SQL expression such as: rand(42) * 3000_
 
    * **Date Data Generator**
 
@@ -161,8 +175,9 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 
 > **DataDescriptor**:
 >  
-      StartDate: 01/02/2001
-      EndDate: 01/03/2003
+> >**StartDate**: _start date of the date range on the format DD/MM/YYYY_ 
+>
+> >**EndDate**: _end date of the date range on the format DD/MM/YYYY_ 
 
    * **Close Date Data Generator**
 
@@ -172,8 +187,9 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 
 > **DataDescriptor**:
 >  
-      StartDateColumnName: open_date
-      CloseDateRangeInDays: 20
+> >**StartDateColumnName**: _column name of the generated open date_
+>
+> >**CloseDateRangeInDays**: _maximum span form the open date in days_
 
 ## Security
 
