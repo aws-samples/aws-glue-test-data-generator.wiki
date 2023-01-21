@@ -67,7 +67,36 @@ The Test Data Generator is configured through the YAML file `TDG_configuration_f
 * **number_of_generated_records**: Number of desired generated records 
 * **attributes_list**: Descriptor of the generated record fields/columns. You can configure the following data types:
    * **Unique Key Generator**
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **key_generator**
+
+> **DataDescriptor**:
+>       
+>>  **Prefix**: _(optional) prefix to the key generated values_
+>
+>>  **LeadingZeros**: (_optional) number of digits formatting the key values. Key values are prefixed by leading zeros to generated a fixed number of digits_
+
    * **Child Key Generator**
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **child_key_generator**
+
+> **DataDescriptor**:
+>      
+>>  **Prefix**: _prefix should match the parent key prefix_
+>
+>>  **LeadingZeros**: _should match the parent key LeadingZero_
+>
+>>  **ChildCountPerSublevel**: a list of number of nodes per hierarchy sub-levels. For example, the following list describes three levels of hierarchy with level 1 has 10 nodes, level 2 has 100 nodes and level 3 has 1000 nodes. 
+>
+>>        - 10
+>>        - 100
+>>        - 1000
+>
+
    * **String Data Generator**
    * **Integer Data Generator** 
    * **Float/Double Data Generator** 
