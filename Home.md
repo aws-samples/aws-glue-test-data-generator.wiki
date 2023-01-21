@@ -21,6 +21,10 @@ The Test Data Generation Framework currently supports the following types:
 
   * **Strings from a Pattern**: you can provide generic pattern for your string data. This can be used to generate fake emails, formatted phone numbers, comments, address like data, …etc.
 
+* **Integer Data Generator** 
+
+  This generator produces random integer data from a specified range.
+
 * **Float/Double Data Generator** 
 
   This generator produces random float/double data from an expression. This can be used to generate float values such as salary, temperature, profit, statistical data,.. etc
