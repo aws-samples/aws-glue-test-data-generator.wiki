@@ -139,7 +139,7 @@ Descriptor of the generated record fields/columns. You can configure the followi
 
 > > Example, the following pattern
 >
-> > **Contact Details: Email: #^X8#__#^N2#@#^A4#.#^A3# Phone: #^N8"**
+> > **Contact Details: Email: #^X8#__#^N2#@#^A4#.#^A3# Phone: #^N8**
 >
 > > will result in the following sample values:
 >
