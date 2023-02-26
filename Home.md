@@ -29,6 +29,11 @@ The Test Data Generation Framework currently supports the following types:
 
   This generator produces random float/double data from an expression. This can be used to generate float values such as salary, temperature, profit, statistical data,.. etc
 
+* **Internet Address Data Generator** 
+
+  This generator produces random IP addresses. This can be used to generate IP address ranges for testing applications used for internet traffic monitoring or filtering.
+
+
 * **Date Data Generator**
 
   This generator produces random dates generator from a configurable date range.
@@ -39,7 +44,7 @@ The Test Data Generation Framework currently supports the following types:
 
 ## Solution Architecture
 
-![image](https://user-images.githubusercontent.com/17237690/219858516-2b85f9ad-fc38-4043-80e3-7a4f81acb9a1.png)
+![image](https://user-images.githubusercontent.com/17237690/219859235-924c127e-0c2d-40d3-837b-cb5c68aa2c45.png)
 
 The Test Data Generator is based on PySpark library which is invoked through as a PySpark AWS Glue job. All configurations to the generator is configured through a YAML formatted file stored in the S3 artefact bucket. The deployment to AWS account is done by using AWS Cloud Development Kit (CDK)
 1. AWS CDK generates the CloudFromation template and deploy it in the hosting AWS Account
@@ -56,13 +61,14 @@ The Test Data Generator is based on PySpark library which is invoked through as 
 ## Deployment
 
 1. Clone the GitHub repository in your local development environment 
+
 2. Set the following environment variables:
 
  `AWS_ACCOUNT` to the AWS account id where you intend to deploy the Test Data Generator
  
  `AWS_REGION` to the AWS region id where you intend to deploy the Test Data Generator
-
-3. Use `aws configure` to configure the AWS CLI with the access key to the AWS account
+ 
+3. Use aws configure to configure the AWS CLI with the access key to the AWS account
 4. If the account is not CDK bootstrapped, you need to run the following command:
 
   `cdk bootstrap`
@@ -144,7 +150,7 @@ Descriptor of the generated record fields/columns. You can configure the followi
 
 > > Example, the following pattern
 >
-> > **Contact Details: Email: #^X8#__#^N2#@#^A4#.#^A3# Phone: #^N8**
+> > **Contact Details: Email: #^X8#__#^N2#@#^A4#.#^A3# Phone: #^N8"**
 >
 > > will result in the following sample values:
 >
@@ -211,6 +217,22 @@ Descriptor of the generated record fields/columns. You can configure the followi
 >
 > >**CloseDateRangeInDays**: _maximum span form the open date in days_
 
+   * **Internet Address Data Generator**
+
+> **ColumnName**: _Column name_
+
+> **Generator**: **ip_address_generator**
+
+> **DataDescriptor**:
+>  
+> >**IpRanges**: list of  ranges for the IP address four numeric parts on the form of _lower value, upper value_. For example:
+>
+>>      - 9,10
+>>      - 1,254
+>>      - 1,128
+>>      - 2,20
+>
+
 ### target_list
 the list of targets for the generator. The generator will perform automatic data types conversion for every specified target. Currently, the generator supports the following targets:
 
@@ -245,6 +267,7 @@ From the AWS Glue Console:
 3. Once the job completes successfully, check for the generated data in the configured targets.
 
 
+
 ## Security
 
 See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.
@@ -252,6 +275,7 @@ See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more inform
 ## License
 
 This library is licensed under the MIT-0 License. See the LICENSE file.
+
 
 ## Contributors
 
